@@ -4,7 +4,7 @@
 - **Dominio:** TutorHub — Sistema de agenda de tutorías académicas universitarias.
 - **Asignatura:** Fundamentos de Arquitectura (1419) · Ciclo VIII · Parcial Final (50 %)
 - **Integrante:** *(Completar nombres, documento y correo — modalidad individual)*
-- **URL pública del BFF:** *(Pegar URL HTTPS de `th-bff` en Render)*
+- **URL pública del BFF:** `https://th-bff.onrender.com` (Core Tutores: `https://th-tutores.onrender.com` · Core Sesiones: `https://th-sesiones.onrender.com`)
 - **Repositorio en GitHub:** `https://github.com/vanesarzr1801-alt/tutorhub-parcial-final` · Etiqueta: `entrega-final`
 
 ## 2. Arquitectura final

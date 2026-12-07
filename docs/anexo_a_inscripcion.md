@@ -5,8 +5,8 @@
 | **Número de grupo** | Trabajo individual (sin número de grupo asignado) |
 | **Integrante 1 (nombres, documento, correo)** | *(Completar nombres, documento, correo)* |
 | **Nombre del proyecto y dominio** | **TutorHub** — Agenda de tutorías académicas universitarias |
-| **URL pública del BFF (punto de entrada)** | *(Pegar URL HTTPS de `th-bff` en Render, ej. `https://th-bff-xxxx.onrender.com`)* |
-| **URL de cada servicio core** | 1. `th-tutores`: *(Pegar URL HTTPS de Render)*<br>2. `th-sesiones`: *(Pegar URL HTTPS de Render)* |
+| **URL pública del BFF (punto de entrada)** | `https://th-bff.onrender.com` |
+| **URL de cada servicio core** | 1. `th-tutores`: `https://th-tutores.onrender.com`<br>2. `th-sesiones`: `https://th-sesiones.onrender.com` |
 | **URL del repositorio en GitHub y etiqueta** | `https://github.com/vanesarzr1801-alt/tutorhub-parcial-final` — Etiqueta: `entrega-final` |
 | **Plataforma de alojamiento** | Render (plan Free, región Virginia / EE. UU. Este) |
 | **Proveedor y nombre de la base de cada servicio core** | 1. `tutores_service`: Neon PostgreSQL (`th-tutores`)<br>2. `sesiones_service`: Neon PostgreSQL (`th-sesiones`) |

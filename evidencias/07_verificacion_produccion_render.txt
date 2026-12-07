@@ -1,0 +1,14 @@
+Fecha: 2026-12-06 20:25:40 (UTC-5)
+
+1. Calentamiento y salud (/health/ready y /health/live):
+https://th-tutores.onrender.com/health/ready: 200 en 0.8 s
+https://th-sesiones.onrender.com/health/ready: 200 en 0.4 s
+https://th-bff.onrender.com/health/live: 200 en 0.4 s
+
+2. Pruebas de aceptación en vivo sobre Render + Neon:
+1. GET /v1/panel sin token: 200 | X-Degradado: sesiones | tutores: 6
+2. POST /v1/sesiones con token: 201 | {'id': 1, 'tutor_id': 'TUT-01', 'materia': 'Arquitectura de Software', 'duracion_min': 60, 'modalidad': 'virtual', 'estudiante_id': 'ana'}
+3. GET /v1/panel con token: 200 | degradado: False | sesiones: 1
+4. Anti-BOLA (beto lee sesion de ana): 404
+5. Scope insuficiente: 403
+6. Token invalido: 401
