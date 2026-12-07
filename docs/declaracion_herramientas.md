@@ -3,7 +3,7 @@
 **Proyecto:** TutorHub — Agenda de tutorías académicas  
 **Asignatura:** Fundamentos de Arquitectura (1419) — Parcial Final (Tercer Corte)  
 **Modalidad:** Individual  
-**Integrante:** *(Completar nombre y documento)*  
+**Integrante:** Karol Vanesa Ramírez Rojas — C.C. 1072746765  
 
 ## 1. Herramientas utilizadas
 
@@ -20,4 +20,4 @@
 La estudiante mantuvo el dominio **TutorHub** del Parcial 2, definiendo el modelo de datos por servicio (`Tutor` y `Sesion`), las rutas `/v1` del BFF, la separación estricta de bases de datos entre servicios core y las reglas de seguridad (scopes y anti-BOLA). Todo el código fuente, las variables de entorno, el despliegue en Neon/Render y las pruebas automatizadas fueron revisados y comprendidos para su explicación y modificación en vivo durante la sustentación.
 
 **Firma:**
-- Integrante: ___________________________  C.C. ______________
+- Integrante: Karol Vanesa Ramírez Rojas  C.C. 1072746765

@@ -3,7 +3,7 @@
 ## 1. Resumen
 - **Dominio:** TutorHub — Sistema de agenda de tutorías académicas universitarias.
 - **Asignatura:** Fundamentos de Arquitectura (1419) · Ciclo VIII · Parcial Final (50 %)
-- **Integrante:** *(Completar nombres, documento y correo — modalidad individual)*
+- **Integrante:** Karol Vanesa Ramírez Rojas · C.C. 1072746765 · `vanesarzr1801@gmail.com` (modalidad individual)
 - **URL pública del BFF:** `https://th-bff.onrender.com` (Core Tutores: `https://th-tutores.onrender.com` · Core Sesiones: `https://th-sesiones.onrender.com`)
 - **Repositorio en GitHub:** `https://github.com/vanesarzr1801-alt/tutorhub-parcial-final` · Etiqueta: `entrega-final`
 
