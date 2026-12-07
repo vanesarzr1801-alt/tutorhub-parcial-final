@@ -1,0 +1,104 @@
+services:
+  db-tutores:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tutorhub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD}
+      POSTGRES_DB: th_tutores
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutorhub -d th_tutores"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  db-sesiones:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tutorhub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD}
+      POSTGRES_DB: th_sesiones
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutorhub -d th_sesiones"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  edge:
+    image: traefik:v3.6
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--api.dashboard=true"
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+
+  tutores:
+    build: .
+    command: ["uvicorn", "tutores_service.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      TH_ENTORNO: ${TH_ENTORNO:-dev}
+      TH_DATABASE_URL: postgresql://tutorhub:${POSTGRES_PASSWORD}@db-tutores:5432/th_tutores
+      TH_JWT_PUBLIC_KEY: ${TH_JWT_PUBLIC_KEY:-}
+      TH_JWT_AUDIENCE: ${TH_JWT_AUDIENCE:-tutorhub-api}
+      TH_JWT_ISSUER: ${TH_JWT_ISSUER:-https://auth.tutorhub.local/realms/th}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    depends_on:
+      db-tutores:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "nucleo.sonda", "8001"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  sesiones:
+    build: .
+    command: ["uvicorn", "sesiones_service.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      TH_ENTORNO: ${TH_ENTORNO:-dev}
+      TH_DATABASE_URL: postgresql://tutorhub:${POSTGRES_PASSWORD}@db-sesiones:5432/th_sesiones
+      TH_JWT_PUBLIC_KEY: ${TH_JWT_PUBLIC_KEY:-}
+      TH_JWT_AUDIENCE: ${TH_JWT_AUDIENCE:-tutorhub-api}
+      TH_JWT_ISSUER: ${TH_JWT_ISSUER:-https://auth.tutorhub.local/realms/th}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    depends_on:
+      db-sesiones:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "nucleo.sonda", "8002"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  bff:
+    build: .
+    command: ["uvicorn", "bff_estudiante.main:app", "--host", "0.0.0.0", "--port", "8005"]
+    environment:
+      TH_ENTORNO: ${TH_ENTORNO:-dev}
+      TH_URL_TUTORES: http://tutores:8001
+      TH_URL_SESIONES: http://sesiones:8002
+      TH_TIMEOUT_CONEXION_MS: 15000
+      TH_TIMEOUT_LECTURA_MS: 60000
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    depends_on:
+      - tutores
+      - sesiones
+    healthcheck:
+      test: ["CMD", "python", "-m", "nucleo.sonda", "8005"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.bff.rule=Host(`api.tutorhub.local`)"
+      - "traefik.http.services.bff.loadbalancer.server.port=8005"
+      - "traefik.http.middlewares.limite.ratelimit.average=20"
+      - "traefik.http.middlewares.limite.ratelimit.burst=5"
+      - "traefik.http.routers.bff.middlewares=limite"
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0

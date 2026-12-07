@@ -1,0 +1,6 @@
+=== EVIDENCIA F1/F2/F3: SEGURIDAD JWT, SCOPES Y ANTI-BOLA ===
+Sin token -> 401
+Audiencia ajena -> 401
+Scope insuficiente -> 403
+Creación sesión (ana) -> 201 (estudiante_id=ana)
+Anti-BOLA (beto lee sesión de ana) -> 404

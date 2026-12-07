@@ -1,0 +1,8 @@
+=== EVIDENCIA E1/E2: LOGS JSON CON trace_id Y PROPAGACION W3C ===
+traceparent enviado: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
+
+Logs emitidos durante la peticion:
+{"nivel": "INFO", "msg": "Listando 4 tutores", "logger": "tutores", "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736", "span_id": "7d150c1778c06ab2"}
+{"nivel": "INFO", "msg": "HTTP Request: GET http://x/v1/tutores \"HTTP/1.1 200 OK\"", "logger": "httpx", "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736", "span_id": "12bde8a927a8fd8b"}
+{"nivel": "INFO", "msg": "HTTP Request: GET http://x/v1/sesiones/mias \"HTTP/1.1 200 OK\"", "logger": "httpx", "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736", "span_id": "12bde8a927a8fd8b"}
+{"nivel": "INFO", "msg": "HTTP Request: GET http://x/v1/panel \"HTTP/1.1 200 OK\"", "logger": "httpx", "trace_id": null, "span_id": null}

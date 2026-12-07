@@ -1,0 +1,38 @@
+﻿=== docker compose ps ===
+NAME                                         IMAGE                                          COMMAND                  SERVICE          CREATED              STATUS                            PORTS
+fundamentosdearquitectura-bff-1              fundamentosdearquitectura-bff                  "uvicorn bff_estudia…"   bff              8 seconds ago        Up 6 seconds (health: starting)   
+fundamentosdearquitectura-edge-1             traefik:v3.6                                   "/entrypoint.sh --pr…"   edge             About a minute ago   Up About a minute                 0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+fundamentosdearquitectura-otel-collector-1   otel/opentelemetry-collector-contrib:0.120.0   "/otelcol-contrib --…"   otel-collector   About a minute ago   Up About a minute                 4317-4318/tcp, 55678-55679/tcp
+fundamentosdearquitectura-sesiones-1         fundamentosdearquitectura-sesiones             "uvicorn sesiones_se…"   sesiones         10 seconds ago       Up 7 seconds (health: starting)   
+fundamentosdearquitectura-tutores-1          fundamentosdearquitectura-tutores              "uvicorn tutores_ser…"   tutores          10 seconds ago       Up 7 seconds (health: starting)   
+fundamentosdearquitectura-tutores-2          fundamentosdearquitectura-tutores              "uvicorn tutores_ser…"   tutores          10 seconds ago       Up 7 seconds (health: starting)   
+
+=== Llamada 1 /v1/panel (por Edge) ===
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Tue, 01 Dec 2026 21:58:12 GMT
+Content-Length: 19
+
+404 page not found
+
+=== Llamada 2 /v1/panel (por Edge - balanceo replicas) ===
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Tue, 01 Dec 2026 21:58:12 GMT
+Content-Length: 19
+
+404 page not found
+
+=== Llamada /v0/panel (Deprecacion) ===
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Tue, 01 Dec 2026 21:58:12 GMT
+Content-Length: 19
+
+404 page not found
+
+=== Rafaga 12 peticiones (Rate Limit 429) ===
+404 404 404 404 404 404 404 404 404 404 404 404 

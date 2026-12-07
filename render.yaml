@@ -1,0 +1,60 @@
+services:
+  - type: web
+    name: th-tutores
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn tutores_service.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: TH_ENTORNO
+        value: prod
+      - key: TH_DATABASE_URL
+        sync: false
+      - key: TH_JWT_PUBLIC_KEY
+        sync: false
+      - key: TH_JWT_AUDIENCE
+        value: tutorhub-api
+      - key: TH_JWT_ISSUER
+        value: https://auth.tutorhub.local/realms/th
+
+  - type: web
+    name: th-sesiones
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn sesiones_service.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: TH_ENTORNO
+        value: prod
+      - key: TH_DATABASE_URL
+        sync: false
+      - key: TH_JWT_PUBLIC_KEY
+        sync: false
+      - key: TH_JWT_AUDIENCE
+        value: tutorhub-api
+      - key: TH_JWT_ISSUER
+        value: https://auth.tutorhub.local/realms/th
+
+  - type: web
+    name: th-bff
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn bff_estudiante.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/live
+    envVars:
+      - key: TH_ENTORNO
+        value: prod
+      - key: TH_URL_TUTORES
+        sync: false
+      - key: TH_URL_SESIONES
+        sync: false
+      - key: TH_TIMEOUT_CONEXION_MS
+        value: "15000"
+      - key: TH_TIMEOUT_LECTURA_MS
+        value: "60000"

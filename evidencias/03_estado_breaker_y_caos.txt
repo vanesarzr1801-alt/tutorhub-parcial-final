@@ -1,0 +1,14 @@
+=== EVIDENCIA D3/D4: ESTADOS DEL BREAKER Y EXPERIMENTO DE CAOS ===
+Estado inicial: CLOSED
+Tras 3 fallos transitorios: OPEN
+Tras reposo (11s) y 1 prueba exitosa: HALF_OPEN
+Tras 2 pruebas exitosas: CLOSED
+
+--- Experimento de Caos: sesiones_service caído ---
+HTTP Status: 200
+Cabecera X-Degradado: sesiones
+Body: {"tutores": [{"id": "TUT-01", "nombre": "Profa. Laura Gómez", "materia": "Arquitectura de Software", "cupos_disponibles": 3}, {"id": "TUT-02", "nombre": "Prof. Carlos Méndez", "materia": "Bases de Datos", "cupos_disponibles": 2}, {"id": "TUT-03", "nombre": "Profa. Sofía Ruiz", "materia": "Redes y Seguridad", "cupos_disponibles": 0}, {"id": "TUT-04", "nombre": "Prof. Andrés Torres", "materia": "Cálculo Diferencial", "cupos_disponibles": 4}], "sesiones": null, "degradado": true}
+
+--- Experimento de Caos: tutores_service caído (fuente crítica) ---
+HTTP Status: 503
+Body: {"error": "tutores no disponible"}

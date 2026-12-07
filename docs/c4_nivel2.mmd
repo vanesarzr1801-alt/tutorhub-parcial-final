@@ -1,0 +1,28 @@
+flowchart LR
+    Cliente["Estudiante / App Móvil<br/>(Cliente HTTPS/HTTP)"]
+
+    subgraph Edge["Zona Pública (Único punto de entrada)"]
+        Traefik["Traefik v3.6 (Edge)<br/>Puerto 80 · Rate Limit<br/>Host: api.tutorhub.local"]
+    end
+
+    subgraph RedInterna["Red Interna Docker Compose (Sin puertos al anfitrión)"]
+        BFF["bff_estudiante<br/>FastAPI :8005<br/>Servicio Compuesto (BFF)<br/>gather + breaker(retry)"]
+
+        subgraph Core["Servicios Core"]
+            Tutores1["tutores_service (Réplica 1)<br/>FastAPI :8001<br/>SQLite propio"]
+            Tutores2["tutores_service (Réplica 2)<br/>FastAPI :8001<br/>SQLite propio"]
+            Sesiones["sesiones_service<br/>FastAPI :8002<br/>JWT + Scopes + Anti-BOLA<br/>SQLite propio"]
+        end
+
+        OTel["otel-collector<br/>OTLP gRPC :4317<br/>Trazas W3C"]
+    end
+
+    Cliente -->|"HTTP :80"| Traefik
+    Traefik -->|"Balanceo /v1/panel, /v0/panel"| BFF
+    BFF -->|"Crítico: GET /v1/tutores<br/>(traceparent)"| Tutores1
+    BFF -->|"Crítico: GET /v1/tutores<br/>(traceparent)"| Tutores2
+    BFF -->|"Opcional: GET /v1/sesiones/mias<br/>(Authorization + traceparent)"| Sesiones
+    BFF -.->|"OTLP"| OTel
+    Tutores1 -.->|"OTLP"| OTel
+    Tutores2 -.->|"OTLP"| OTel
+    Sesiones -.->|"OTLP"| OTel

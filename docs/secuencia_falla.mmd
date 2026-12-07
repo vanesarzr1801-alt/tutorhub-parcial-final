@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    participant C as Estudiante
+    participant E as Edge (Traefik v3)
+    participant B as bff_estudiante
+    participant T as tutores_service (Crítico)
+    participant S as sesiones_service (Opcional)
+
+    Note over C,S: Escenario 1: Falla fuente opcional (sesiones_service caído)
+    C->>E: GET /v1/panel (Bearer JWT)
+    E->>B: Enruta petición (rate limit OK)
+    par Agregación paralela (asyncio.gather)
+        B->>T: breaker(retry(GET /v1/tutores))
+        T-->>B: 200 OK (lista de tutores)
+    and
+        B->>S: breaker(retry(GET /v1/sesiones/mias))
+        S--xB: ConnectError / Timeout (reintento x2)
+        Note over B: Fallback honesto: sesiones=None
+    end
+    B-->>E: 200 OK + X-Degradado: sesiones
+    E-->>C: 200 OK {"tutores": [...], "sesiones": null, "degradado": true}
+
+    Note over C,S: Escenario 2: Falla fuente crítica (tutores_service caído)
+    C->>E: GET /v1/panel (Bearer JWT)
+    E->>B: Enruta petición
+    par Agregación paralela
+        B->>T: breaker(retry(GET /v1/tutores))
+        T--xB: ConnectError / CircuitoAbierto
+    and
+        B->>S: breaker(retry(GET /v1/sesiones/mias))
+        S-->>B: 200 OK (sesiones)
+    end
+    B-->>E: 503 Service Unavailable
+    E-->>C: 503 {"error": "tutores no disponible"}

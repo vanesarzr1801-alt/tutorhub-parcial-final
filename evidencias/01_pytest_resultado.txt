@@ -1,0 +1,36 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\LENOVO_PC\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LENOVO_PC\Desktop\Fundamentos de arquitectura
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.3.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+tests/test_semana4_config_salud.py::test_config_desde_entorno_y_secreto_oculto PASSED [  4%]
+tests/test_semana4_config_salud.py::test_config_falla_si_falta_variable_obligatoria PASSED [  8%]
+tests/test_semana4_config_salud.py::test_tres_sondas_tutores PASSED      [ 12%]
+tests/test_semana4_config_salud.py::test_ready_falla_si_cae_la_base_propia PASSED [ 16%]
+tests/test_semana5_bff.py::test_panel_completo PASSED                    [ 20%]
+tests/test_semana5_bff.py::test_degradacion_parcial_si_cae_sesiones PASSED [ 25%]
+tests/test_semana5_bff.py::test_503_si_cae_fuente_critica_tutores PASSED [ 29%]
+tests/test_semana5_bff.py::test_v0_declara_deprecacion PASSED            [ 33%]
+tests/test_semana6_observabilidad.py::test_log_lleva_trace_id_y_el_contexto_se_propaga PASSED [ 37%]
+tests/test_semana6_resiliencia.py::test_reintento_con_jitter_acotado PASSED [ 41%]
+tests/test_semana6_resiliencia.py::test_no_se_reintenta_un_4xx PASSED    [ 45%]
+tests/test_semana6_resiliencia.py::test_breaker_abre_semiabre_y_cierra PASSED [ 50%]
+tests/test_semana6_resiliencia.py::test_4xx_no_abre_el_circuito PASSED   [ 54%]
+tests/test_semana6_resiliencia.py::test_fallback_no_inventa_datos PASSED [ 58%]
+tests/test_semana7_seguridad.py::test_sin_token_401 PASSED               [ 62%]
+tests/test_semana7_seguridad.py::test_token_valido_crea_y_lista PASSED   [ 66%]
+tests/test_semana7_seguridad.py::test_tokens_invalidos_401[eyJhbGciOiJSUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJzdWIiOiJlc3QtMSIsInNjb3BlIjoic2VzaW9uZXM6bGVlciBzZXNpb25lczplc2NyaWJpciIsImF1ZCI6Im90cm8tc2VydmljaW8iLCJpc3MiOiJodHRwczovL2F1dGgudHV0b3JodWIubG9jYWwvcmVhbG1zL3RoIiwiaWF0IjoxNzk2MTYxNTQ4LCJuYmYiOjE3OTYxNjE1NDgsImV4cCI6MTc5NjE2MTg0OH0.mzKlf56gye0djmkXLR4tv8BC83c3CxHER8PgDjO-qX6XNfW1nMaiggnpC3_pukxsQ0w5i-b3yM83LUvn0cPqLTTwlo8NgE0MVe3uGMInqjshmlXoONK0qn7EDxJDfyZYt5X6aj3fj-IQqQzIoB-bxT7OuZrcfo6X1QtJEdaAIgyAfYXPGjvswgVK58SA7iyKVQ2d_HbcJn6mN2VxkIWKQm6WAks-g3ICutXK8G98B0Y9XXQtFB-4VFC--SQbWwv2P9iJ1q4oyRKTbBJi5VF6EoAunJybFVWsLPa181IHpH6ToURBbgPMA0HPbkNQcYzBOsgaPwN-zCfRs3ebq1JxFA] PASSED [ 70%]
+tests/test_semana7_seguridad.py::test_tokens_invalidos_401[eyJhbGciOiJSUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJzdWIiOiJlc3QtMSIsInNjb3BlIjoic2VzaW9uZXM6bGVlciBzZXNpb25lczplc2NyaWJpciIsImF1ZCI6InR1dG9yaHViLWFwaSIsImlzcyI6Imh0dHBzOi8vbWFsby5leGFtcGxlL3JlYWxtIiwiaWF0IjoxNzk2MTYxNTQ4LCJuYmYiOjE3OTYxNjE1NDgsImV4cCI6MTc5NjE2MTg0OH0.TlEVcuuak6sL9DshGMjgauCknKC_sZ5fIZ3Dm9R-pFXxIQAK4quwq1QCkBXZWz-OPuxW_L3NFpi2o1L8JfaTp4HkiYsepFEuylTWvqFIS8tk26f_2POGMYvDpLQe-Xt4zIw11LVzvYSTnVkIE3KWUqn-LC-tEprur9ElgIjfbEbHGmhBVKn4O7eoahgXlVknztVVErxyT6CGOrIQtJA-SDWL377tG9xuoWjNzGcVxtgvoKJodTpD307-mjQzzW1ejvD5aq1OnIpRz892a3PH_-g4sTfmkHMm9m3RgobNVRythaaeKXDUoGOsse5psf5fZqi4Yl0GyTt2tAuSPLd3mg] PASSED [ 75%]
+tests/test_semana7_seguridad.py::test_tokens_invalidos_401[eyJhbGciOiJSUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJzdWIiOiJlc3QtMSIsInNjb3BlIjoic2VzaW9uZXM6bGVlciBzZXNpb25lczplc2NyaWJpciIsImF1ZCI6InR1dG9yaHViLWFwaSIsImlzcyI6Imh0dHBzOi8vYXV0aC50dXRvcmh1Yi5sb2NhbC9yZWFsbXMvdGgiLCJpYXQiOjE3OTYxNjE1NDgsIm5iZiI6MTc5NjE2MTU0OCwiZXhwIjoxNzk2MTU3OTQ4fQ.nQKp8nG7oLz8gx5z-QxpLESYlx_71rPS4FDpQPdcrBfzUqThoeeFE1gmYnBkR6gJJ9BxcOsqfthxpBqVAPsCl3vTgiIiuudiELrKIVfKJtJqLG0bMFU_dqNjHZI5yhe8mFCbyJoUfm-5G2OtvGAj2jX0hqANlMje9s-UHBuvYpBHXv3g4msyC_ZJn9CVOqoK6Sj9OoPV4drKXfy3uarieAKBFGdFnAbRLyuQuUHSoVSWpx2M5UIarRNA5j1Pop-rZfz8Y5aP-5DYYf5zjLST8S1Olog-rgzNO3gqLKPS03y94MU6ebBONEoaJ-Y1vr7Zy0FYS9s07lq5CL2cqVfRYA] PASSED [ 79%]
+tests/test_semana7_seguridad.py::test_tokens_invalidos_401[eyJhbGciOiJSUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJzdWIiOiJlc3QtMSIsInNjb3BlIjoic2VzaW9uZXM6bGVlciBzZXNpb25lczplc2NyaWJpciIsImF1ZCI6InR1dG9yaHViLWFwaSIsImlzcyI6Imh0dHBzOi8vYXV0aC50dXRvcmh1Yi5sb2NhbC9yZWFsbXMvdGgiLCJpYXQiOjE3OTYxNjE1NDgsIm5iZiI6MTc5NjE2NTE0OCwiZXhwIjoxNzk2MTYxODQ4fQ.Oec39mfihA8W8UJUXUDlyigd0oHzdP7-uGiSwBBkRMCjyd2BvNHbHFRWu4xLDfnStuTY4k2HlsqmL_C1iUc0WETmVKDG77S6rO7xwRIKI6sA9CDh3p_ERHe95QWwiMzrFu35V-7nLCRjNMEacSvZr_xA_vSYXRjb-9GReZoGTEDOpBrJBaqrvqwe7wZ415TH0cPurpY-ewAIAdf3Fq-81-UIBI5DNlTaRUczxgmnT1vcwXejdqzC4fIYyfF-2lyKhJTu0tjW5-Me1BuJ4qP2d6o1apJ9Y74eTAy5xoHE_g1jNdPJX6jPrHg-c21k_JrbJncjkHLIUblQDeihXg9hJw] PASSED [ 83%]
+tests/test_semana7_seguridad.py::test_tokens_invalidos_401[eyJhbGciOiJSUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJzdWIiOiJlc3QtMSIsInNjb3BlIjoic2VzaW9uZXM6bGVlciBzZXNpb25lczplc2NyaWJpciIsImF1ZCI6InR1dG9yaHViLWFwaSIsImlzcyI6Imh0dHBzOi8vYXV0aC50dXRvcmh1Yi5sb2NhbC9yZWFsbXMvdGgiLCJpYXQiOjE3OTYxNjE1NDgsIm5iZiI6MTc5NjE2MTU0OCwiZXhwIjoxNzk2MTYxODQ4fQ.S3t4gS4lqXdtB1lltWgQWQZxGQdKuAucgsq7dQ_2HSOZ7ZbvouonJexB5NGDsbPRuzPHQGVYCeIh6SuRxj5PXS9VF4nYwElsmT3kFLm7rQ9Y7EtXjlfzRT1pDkFlB6UFr1P7t-GiV5ykrQI507a_tr3GqMMvuu0qbJ2lfyx98yvtmrcukbOVQE-ZfZ1vNBObCIm9SbIaj6ijkFPJdC49VIc9QNGSLFWDpgCqIcHumbFDM4SkYgbcAyTIGq7AvNSSXVJfY5uDoZufurDWTPpwxbe3Bo-SrgsLpWUJQpTec9e13qWg_NrTGKRwT6Oj1u_6N5PhPgOSt_GZ78EpUMM18A] PASSED [ 87%]
+tests/test_semana7_seguridad.py::test_alg_none_rechazado PASSED          [ 91%]
+tests/test_semana7_seguridad.py::test_scope_insuficiente_403 PASSED      [ 95%]
+tests/test_semana7_seguridad.py::test_bola_otro_usuario_recibe_404 PASSED [100%]
+
+============================= 24 passed in 1.54s ==============================
